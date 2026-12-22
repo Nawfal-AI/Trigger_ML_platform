@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+artifacts*/
+registry/
+.venv/
+data_cache/
+queue_results.json
+loadtest.json

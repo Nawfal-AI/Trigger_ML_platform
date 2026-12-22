@@ -1,0 +1,54 @@
+# Two experiment teams share one cohort. CPU quota stands in for accelerators.
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata: {name: default}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: team-atlas}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: {name: atlas}
+spec:
+  cohortName: experiments
+  namespaceSelector:
+    matchLabels: {kubernetes.io/metadata.name: team-atlas}
+  preemption: {reclaimWithinCohort: Any}
+  resourceGroups:
+    - coveredResources: [cpu, memory]
+      flavors:
+        - name: default
+          resources:
+            - {name: cpu, nominalQuota: "1", borrowingLimit: "1"}
+            - {name: memory, nominalQuota: 2Gi, borrowingLimit: 2Gi}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: {name: training, namespace: team-atlas}
+spec: {clusterQueue: atlas}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: team-cms}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: {name: cms}
+spec:
+  cohortName: experiments
+  namespaceSelector:
+    matchLabels: {kubernetes.io/metadata.name: team-cms}
+  preemption: {reclaimWithinCohort: Any}
+  resourceGroups:
+    - coveredResources: [cpu, memory]
+      flavors:
+        - name: default
+          resources:
+            - {name: cpu, nominalQuota: "1", borrowingLimit: "1"}
+            - {name: memory, nominalQuota: 2Gi, borrowingLimit: 2Gi}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: {name: training, namespace: team-cms}
+spec: {clusterQueue: cms}

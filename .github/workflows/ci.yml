@@ -1,0 +1,46 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: make test
+  torch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy onnx onnxruntime
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m gpu.train_torch --epochs 2
+      - run: python -m trigger run --weights artifacts_gpu/torch_weights.npz
+  kubernetes:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with: {install_only: true, version: v0.30.0}
+      - run: pip install -r requirements.txt
+      - run: make cluster
+      - run: make queue
+      - run: make deploy
+      - name: Load test
+        run: |
+          kubectl port-forward svc/trigger 8000:8000 &
+          sleep 5
+          python3 -m trigger.loadtest | tee loadtest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k8s-evidence
+          path: |
+            queue_results.json
+            loadtest.json
