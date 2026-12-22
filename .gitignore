@@ -6,3 +6,4 @@ registry/
 data_cache/
 queue_results.json
 loadtest.json
+.DS_Store
