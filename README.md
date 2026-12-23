@@ -2,9 +2,13 @@
 
 [![CI](https://github.com/Nawfal-AI/Trigger_ML_platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Nawfal-AI/Trigger_ML_platform/actions/workflows/ci.yml)
 
-A small ML platform for low latency event selection, inspired by LHC trigger systems. It classifies particle jets (gluon, quark, W, Z, top), checks a fixed point C++ version of the model against Python bit for bit, promotes models through a quality gate, serves them over HTTP and queues training for two teams on Kubernetes.
+A small ML platform for low latency event selection, inspired by LHC trigger systems. It classifies particle jets (gluon, quark, W, Z, top), checks a fixed point C++ version of the model against Python bit for bit, promotes models through a quality gate, serves them over HTTP and queues training for two teams on Kubernetes. It shows the parts a model needs beyond training: reproducibility, a latency check, controlled release, rollback, monitoring and shared compute. 
 
-It shows the parts a model needs beyond training: reproducibility, a latency check, controlled release, rollback, monitoring and shared compute. This is a personal learning project. It is not affiliated with CERN and is not trigger software.
+**Highlights**
+
+* 0.831 signal efficiency at 10% background acceptance on the hls4ml LHC jet dataset (NumPy trained, fixed point)
+* Fixed point C++ matched Python exactly on 2,000 test vectors
+* Kueue quota borrowing raised one team's concurrent jobs from 2 to 4 on a local cluster
 
 ## Contents
 
@@ -135,7 +139,7 @@ hls4ml LHC jets, test split. Signal efficiency is measured at 10% background acc
 
 ### Training and inference speed
 
-| Measurement | MacBook Pro M3 | Kaggle T4 |
+| Measurement | MacBook Pro M3 | Kaggle (T4 notebook) |
 |---|---|---|
 | Training fp32, samples per second | 1,859,293 (MPS) | 613,116 (CUDA) |
 | Training AMP, samples per second | not run | 430,657 |
@@ -155,18 +159,6 @@ These are single runs. AMP and INT8 were slower for this very small model. INT8 
 Each job includes a fixed 20 second sleep, so this shows queueing behaviour, not training speed. A load test of the deployed synthetic model through port forwarding completed 2,000 requests with 0 errors (p50 2.53 ms, p99 4.67 ms).
 
 Raw outputs are in `docs/evidence/`.
-
-## Limitations
-
-* Synthetic data is used by tests, CI and the container image. Its scores say nothing about physics.
-* C++ latency is measured on a general purpose CPU. It is not FPGA or hls4ml synthesis.
-* Kueue runs on a single node cluster with CPU quotas in place of accelerators.
-* The registry is file based with a single writer. The service has no authentication.
-* Drift is computed per replica over a rolling window.
-
-## Contributing
-
-Bug reports and pull requests are welcome. For major changes, please open an issue first. Run `make test` before submitting.
 
 ## Acknowledgements
 
