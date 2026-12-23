@@ -13,7 +13,7 @@ cluster:
 	kind load docker-image trigger:dev
 	kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/$(KUEUE)/manifests.yaml
 	kubectl wait deploy/kueue-controller-manager -n kueue-system --for=condition=available --timeout=5m
-	for i in 1 2 3 4 5 6; do kubectl apply -f k8s/kueue.yaml && break; sleep 10; done
+	for i in 1 2 3 4 5 6; do kubectl apply -f k8s/kueue.yaml && exit 0; sleep 10; done; exit 1
 queue:
 	python3 k8s/queue_demo.py
 deploy:

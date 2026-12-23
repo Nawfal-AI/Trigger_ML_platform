@@ -56,6 +56,24 @@ Signal efficiency is measured at 10% background acceptance.
 * PyTorch training throughput on MPS was about 1.86 million samples per second at batch 1024.
 * Batch 1 CPU latency at p50: PyTorch 11.6 µs, ONNX Runtime 3.0 µs, ONNX Runtime INT8 4.4 µs. INT8 was slower for this small model, and its accuracy has not been measured.
 
+### Kaggle T4 GPU (23 December 2026, single run)
+
+| Training, batch 1024 | Samples per second |
+|---|---|
+| fp32 | 613,116 |
+| Mixed precision (AMP) | 430,657 |
+
+AMP was slower than fp32 for this small model. Batch 1 latency on the Kaggle CPU at p50: PyTorch 60.2 µs, ONNX Runtime 13.7 µs, ONNX Runtime INT8 23.0 µs. Raw output: `docs/evidence/kaggle_t4.json`.
+
+### Kueue on a local kind cluster (MacBook Pro M3, 23 December 2026)
+
+| Four jobs from one team | Peak running | Time to finish all |
+|---|---|---|
+| With borrowing | 4 | 24.9 s |
+| Without borrowing | 2 | 49.9 s |
+
+Each job includes a fixed 20 second sleep, so this shows queueing behaviour, not training speed. Raw output: `docs/evidence/kueue_queue.json`.
+
 Developed with AI assistance.
 
 ## Licence

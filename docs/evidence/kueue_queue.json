@@ -1,0 +1,10 @@
+{
+  "borrowing": {
+    "peak_running": 4,
+    "makespan_s": 24.9
+  },
+  "no_borrowing": {
+    "peak_running": 2,
+    "makespan_s": 49.9
+  }
+}
