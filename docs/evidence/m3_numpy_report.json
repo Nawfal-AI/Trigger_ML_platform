@@ -1,0 +1,62 @@
+{
+  "version": "v10",
+  "promoted": true,
+  "failures": [],
+  "source": "openml",
+  "epochs": 15,
+  "seed": 0,
+  "external_weights": false,
+  "float": {
+    "accuracy": 0.7667349397590362,
+    "signal_efficiency": 0.8313455199280791,
+    "background_acceptance": 0.1
+  },
+  "fixed": {
+    "accuracy": 0.7667530120481928,
+    "signal_efficiency": 0.8312156627709519,
+    "background_acceptance": 0.1
+  },
+  "precision_scan_validation": [
+    {
+      "width": 8,
+      "integer": 4,
+      "accuracy": 0.7246265060240964,
+      "signal_efficiency": 0.8189408112088524,
+      "background_acceptance": 0.1000030530622214
+    },
+    {
+      "width": 10,
+      "integer": 4,
+      "accuracy": 0.764722891566265,
+      "signal_efficiency": 0.8292998447637623,
+      "background_acceptance": 0.1000030530622214
+    },
+    {
+      "width": 12,
+      "integer": 5,
+      "accuracy": 0.7665361445783132,
+      "signal_efficiency": 0.8302949488516499,
+      "background_acceptance": 0.1000030530622214
+    },
+    {
+      "width": 16,
+      "integer": 6,
+      "accuracy": 0.7672831325301205,
+      "signal_efficiency": 0.8312004935716276,
+      "background_acceptance": 0.1000030530622214
+    },
+    {
+      "width": 18,
+      "integer": 8,
+      "accuracy": 0.7672831325301205,
+      "signal_efficiency": 0.8312004935716276,
+      "background_acceptance": 0.1000030530622214
+    }
+  ],
+  "cpp": {
+    "vectors": 2000,
+    "mismatches": 0,
+    "latency_p50_ns": 1038.34,
+    "latency_p99_ns": 3214.16
+  }
+}

@@ -132,20 +132,20 @@ hls4ml LHC jets, test split. Signal efficiency is measured at 10% background acc
 | Model | Accuracy | Signal efficiency, float | Signal efficiency, fixed <16,6> |
 |---|---|---|---|
 | NumPy trained | 0.767 | 0.831 | 0.831 |
-| PyTorch trained (MPS) | 0.765 | 0.828 | 0.828 |
+| PyTorch trained (MPS) | 0.765 | 0.829 | 0.829 |
 
-* C++ matched the Python fixed point emulation on all 2,000 vectors checked, at about 1.1 µs p50 and 3.3 µs p99 on the CPU.
-* At 8 bits, validation accuracy of the PyTorch model fell from 0.764 to 0.646.
+* C++ matched the Python fixed point emulation on all 2,000 vectors checked, at about 1.0 µs p50 and 3.1 µs p99 on the CPU.
+* At 8 bits, validation accuracy of the PyTorch model fell from 0.764 to 0.653.
 
 ### Training and inference speed
 
 | Measurement | MacBook Pro M3 | Kaggle (T4 notebook) |
 |---|---|---|
-| Training fp32, samples per second | 1,859,293 (MPS) | 613,116 (CUDA) |
+| Training fp32, samples per second | 1,811,041 (MPS) | 613,116 (CUDA) |
 | Training AMP, samples per second | not run | 430,657 |
-| PyTorch CPU, batch 1, p50 | 11.6 µs | 60.2 µs |
-| ONNX Runtime CPU, p50 | 3.0 µs | 13.7 µs |
-| ONNX Runtime INT8 CPU, p50 | 4.4 µs | 23.0 µs |
+| PyTorch CPU, batch 1, p50 | 12.0 µs | 60.2 µs |
+| ONNX Runtime CPU, p50 | 3.3 µs | 13.7 µs |
+| ONNX Runtime INT8 CPU, p50 | 4.9 µs | 23.0 µs |
 
 These are single runs. AMP and INT8 were slower for this very small model. INT8 accuracy has not been measured.
 
