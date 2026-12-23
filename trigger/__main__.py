@@ -19,7 +19,6 @@ def main():
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
     s.add_argument("--registry", default="registry")
-    s.add_argument("--data", default="artifacts/data.npz")
     b = sub.add_parser("rollback")
     b.add_argument("--registry", default="registry")
     a = vars(ap.parse_args())
@@ -30,7 +29,7 @@ def main():
         print("production is now", Registry(a["registry"]).rollback())
     else:
         from .serve import Service, make_server
-        svc = Service(a["registry"], a["data"])
+        svc = Service(a["registry"])
         print(f"serving {svc.version} on {a['host']}:{a['port']}")
         make_server(svc, a["host"], a["port"]).serve_forever()
 

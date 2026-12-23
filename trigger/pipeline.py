@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
 from . import cpp_emit, data, model
 from .metrics import evaluate
 from .quantize import logits_fixed
@@ -22,7 +24,7 @@ def run(source="synthetic", epochs=15, out="artifacts", registry="registry",
     scan = [{"width": w, "integer": i, **evaluate(
         logits_fixed(params, d["x_val"], w, i), d["y_val"])} for w, i in SCAN]
     meta = {
-        "source": source, "epochs": epochs, "seed": seed,
+        "source": source, "epochs": None if weights else epochs, "seed": seed,
         "external_weights": bool(weights),
         "float": evaluate(model.forward(params, d["x_test"]), d["y_test"]),
         "fixed": evaluate(logits_fixed(params, d["x_test"]), d["y_test"]),
@@ -31,6 +33,9 @@ def run(source="synthetic", epochs=15, out="artifacts", registry="registry",
     }
     reg = Registry(registry)
     version = reg.register(out / "model.npz", meta)
+    # Each version keeps its own input statistics, so a later run cannot change them.
+    np.savez(reg.root / version / "stats.npz", mean=d["mean"], std=d["std"],
+             x_train=d["x_train"][:20000])
     failures = reg.promote(version)
     report = {"version": version, "promoted": not failures, "failures": failures, **meta}
     (out / "report.json").write_text(json.dumps(report, indent=2))

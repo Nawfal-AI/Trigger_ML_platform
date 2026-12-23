@@ -15,13 +15,13 @@ from .registry import Registry
 
 
 class Service:
-    def __init__(self, registry, data_file):
+    def __init__(self, registry):
         reg = Registry(registry)
         self.version = reg.production()
         if not self.version:
             raise SystemExit("no production model; run: python -m trigger run")
         self.params = load(reg.model_path(self.version))
-        d = np.load(data_file)
+        d = np.load(reg.root / self.version / "stats.npz")
         self.mean, self.std = d["mean"], d["std"]
         self.ref = drift.reference(d["x_train"])
         self.window = deque(maxlen=2000)

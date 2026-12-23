@@ -7,7 +7,8 @@ run:
 serve:
 	python3 -m trigger serve
 cluster:
-	kind create cluster --config k8s/kind.yaml
+	kind get clusters | grep -qx kind || kind create cluster --config k8s/kind.yaml
+	kubectl config use-context kind-kind
 	docker build -t trigger:dev .
 	kind load docker-image trigger:dev
 	kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/$(KUEUE)/manifests.yaml

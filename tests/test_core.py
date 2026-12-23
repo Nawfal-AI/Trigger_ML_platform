@@ -46,6 +46,12 @@ class Core(unittest.TestCase):
         self.assertEqual(reg.production(), second)
         self.assertEqual(reg.rollback(), first)
 
+    def test_later_run_does_not_change_served_statistics(self):
+        stats = self.dir / "r" / "v1" / "stats.npz"
+        before = stats.read_bytes()
+        pipeline.run(epochs=1, seed=1, out=self.dir / "a", registry=self.dir / "r3")
+        self.assertEqual(stats.read_bytes(), before)
+
     def test_drift_detects_shift(self):
         x = np.random.default_rng(0).normal(size=(4000, 16))
         ref = drift.reference(x[:2000])
@@ -53,7 +59,7 @@ class Core(unittest.TestCase):
         self.assertGreater(drift.psi(ref, x[2000:] + 1), 0.25)
 
     def test_http(self):
-        svc = Service(self.dir / "r", self.dir / "a" / "data.npz")
+        svc = Service(self.dir / "r")
         server = make_server(svc, port=0)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         url = f"http://127.0.0.1:{server.server_address[1]}"
